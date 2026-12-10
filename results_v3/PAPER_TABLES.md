@@ -25,6 +25,8 @@ AP over E-all:
 
 NCMOD on group E: seeds 0-2 (file NE_NCMOD_from_verb_final_all.csv). LDSR: data sets with n <= 1500 only.
 
+Section 7.1 - Friedman test on group E: 54 blocks (data set x setting), 15 methods; average ranks PF-MEF-S 2.39, SRLSP 3.19, PF-MEF 3.31, NCMOD 4.67, LOF-cat 6.89, SCoNE 8.17, HOAD 8.67, iForest 9.00, ECOD-max 9.37, COPOD-max 9.59, NC 9.61, COPOD-cat 10.50, LOF-max 10.69, ECOD-cat 11.26, kNN-d 12.70. Friedman chi2 = 387.9, p = 4.6e-74; Nemenyi critical difference (alpha = 0.05) = 2.92.
+
 ## Table 4 - group C, sample-level AUROC
 
 | data set   | PF-MEF-S      | PF-MEF        | SRLSP         | NCMOD         | RCPMOD Rw=0.7   | RCPMOD Rw=0.25   | SCoNE         | iForest       | ECOD-max      |

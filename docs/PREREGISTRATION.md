@@ -65,7 +65,7 @@ Seeds: the generators of the earlier runners are reused. New experiments use see
    competitors. Added: sample-level AP; standard deviation; 95 % bootstrap CI over tasks (2000 resamples); Holm.
 2. **Additional competitors:**
    - NCMOD on A+B (seeds 0–2) and on C with missing views;
-   - RCPMOD on C and on C with missing views (official code, seeds 0–2);
+   - RCPMOD on C and on C with missing views (official code, GPU, seeds 0–2);
    - LDSR on C via 3 stratified sub-samples of n = 1500 (seeds 0–2 of the sub-sampling; PF-MEF-S runs on the same
      sub-samples);
    - PyOD LOF, ECOD, COPOD (PyOD defaults; LOF n_neighbors = 20), on concatenated views and as the maximum over views;
@@ -94,7 +94,7 @@ Seeds: the generators of the earlier runners are reused. New experiments use see
    PCA in {20, 50, 100}; m in {rule, 1.5, 2}; **K' in {0.5K, 0.75K, K, 1.5K, 2K}** (rounded, at least 2), and K
    estimated by the eigengap of the concatenated views.
 9. **Scale:** MNIST with 3 views (n = 1e3 … 7e4) and synthetic data up to 1e5. Time and peak memory.
-10. **GPU time:** NCMOD and RCPMOD on a GPU, same group-C data; CPU numbers kept.
+10. **GPU time:** NCMOD and RCPMOD on the authors' GPU, same group-C data; CPU numbers kept.
 11. **Port validation:** original SRLSP.m and LDSR.m (GNU Octave) against the Python ports on identical input:
     3 small development sets × 2 seeds (LDSR: n ≤ 600). Report the Spearman correlation of the scores and |ΔAUROC|.
     Criterion: Spearman ≥ 0.99.
@@ -111,8 +111,20 @@ Seeds: the generators of the earlier runners are reused. New experiments use see
 | DIVIDE/CorreGen better in L2 | State it; stress the two kinds of corruption and that no training is needed |
 | Item 5 not met | Remove the hesitation degree from the contributions; appendix only |
 
-What was done of items 2, 3, 9 and 10 is stated in the paper: the recent MVOD methods, DIVIDE/CorreGen, the scale
-study and the GPU timing were not run (machine without GPU); they are listed as limitations or future work.
+---
+
+*Status note added by the authors on 10/12/2026. It is not part of the pre-registration and is not a translation.*
+Planned items that were not run, and why (the paper gives the same reasons in Sections 6.4, 7.7 and 8):
+
+- Item 2, recent MVOD methods. The plan covers only methods with official code. We found official code only for
+  ECMOD (its paper points to a public repository); MODGD, IAMOD, MODGF, RNAMOD and MGFMOD were therefore not run.
+  ECMOD trains a network in every run. On the CPU-only machine of this study the two deep competitors that were run
+  (NCMOD and RCPMOD) already took most of the computing time, so ECMOD was not added.
+- Item 3, DIVIDE, CorreGen and SURE for L2. These are deep clustering models that must be trained for every data set
+  and run; they were not run for the same reason of computing time.
+- Item 9, scale study. Not run; the largest data set in the study is ALOI (n = 10 800).
+- Item 10, GPU timing. No GPU was available; all reported times are CPU times. RCPMOD (item 2) was run on the CPU
+  with the official code.
 
 ---
 

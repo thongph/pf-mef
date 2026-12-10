@@ -51,6 +51,19 @@ def per_dataset(ds_list, groups):
     return [(d, [d]) for d in ds_list] + groups
 
 
+def friedman_nemenyi(df, alpha=0.05):
+    """Average ranks over blocks (data set x setting; AUROC averaged over seeds) for the methods present in every
+    block, Friedman chi-square test and Nemenyi critical difference (Demsar 2006)."""
+    from scipy.stats import chi2, studentized_range
+    b = df.groupby(["dataset", "setting", "method"]).AUC.mean().unstack()
+    b = b.loc[:, b.notna().all()]
+    N, k = b.shape
+    r = b.rank(axis=1, ascending=False).mean().sort_values()
+    x2 = 12 * N / (k * (k + 1)) * (np.sum(r.values ** 2) - k * (k + 1) ** 2 / 4)
+    cd = studentized_range.ppf(1 - alpha, k, np.inf) / np.sqrt(2) * np.sqrt(k * (k + 1) / (6 * N))
+    return N, k, r, x2, chi2.sf(x2, k - 1), cd
+
+
 def main():
     L = ["# Result tables of the paper, recomputed from ../results_v3 (mean ± sd over runs)", ""]
 
@@ -60,6 +73,12 @@ def main():
     L += ["## Table 2 - group E, sample-level AUROC", "", md(table(NE, ME, rows)), "",
           "AP over E-all:", "", md(table(NE, ME, [("AP E-all", REAL + SPLIT)], "AP")), "",
           "NCMOD on group E: seeds 0-2 (file NE_NCMOD_from_verb_final_all.csv). LDSR: data sets with n <= 1500 only.", ""]
+    E15 = ["PF-MEF-S", "SRLSP", "PF-MEF", "NCMOD", "LOF-cat", "SCoNE", "HOAD", "iForest", "ECOD-max", "COPOD-max", "NC",
+           "COPOD-cat", "LOF-max", "ECOD-cat", "kNN-d"]          # every competitor with all 54 blocks (LDSR: 24 blocks)
+    N_, k_, r_, x2, pf, cd = friedman_nemenyi(NE[NE.method.isin(E15)])
+    L += [f"Section 7.1 - Friedman test on group E: {N_} blocks (data set x setting), {k_} methods; average ranks "
+          + ", ".join(f"{m} {v:.2f}" for m, v in r_.items())
+          + f". Friedman chi2 = {x2:.1f}, p = {pf:.1e}; Nemenyi critical difference (alpha = 0.05) = {cd:.2f}.", ""]
 
     N1 = pd.concat([load("N1"), load("DN"), load("DRF")], ignore_index=True)
     MC = ["PF-MEF-S", "PF-MEF", "SRLSP", "NCMOD", "RCPMOD Rw=0.7", "RCPMOD Rw=0.25", "SCoNE", "iForest", "ECOD-max"]
