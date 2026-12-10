@@ -1,0 +1,5 @@
+name,openml,n,d,V,K,sha256
+Vehicle,vehicle,846,18,3,4,6945476327a06105bb1835ace9b87fafce5c29a2d6401a3f3622f0ab8814bac0
+Ionosphere,ionosphere,351,33,3,2,8f5fc5069e6b47fe34b4d9be843f4ac4bbc03c5dbf50a033d16aa8dd892a7d8c
+Glass,glass,214,9,3,6,b679fbf5c0074b0316ab747ded68218ddc5dc273a73f90a58aad10d3e745efdc
+Vowel,vowel,990,10,2,11,6ed1ebecfbf49c73da7049aeaacc7243925223f4f9ca2606b53fc1bccd7a461a

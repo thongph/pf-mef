@@ -1,0 +1,2 @@
+exp,group,dataset,seed,setting,method,AUC,AP,sec,AUC_attr,AUC_class,AUC_clattr
+DN,AB,Reuters-1500,1,s4,NCMOD,0.8381350762527233,0.6676911971219266,92.27916836738586,1.0,0.6965032679738563,1.0

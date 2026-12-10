@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# per-run arrays written by the runners (large; recreated by rerunning an experiment)
+*.npz
+
+# raw downloads of get_data.py / get_data_E.py
+src/data/_raw/
+
+# outputs of run_ver4.py and of the Octave port check
+src/results/
+tools/portval/in.mat
+tools/portval/out.mat

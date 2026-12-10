@@ -1,0 +1,2 @@
+exp,group,dataset,seed,setting,method,AUC,AP,sec,AUC_attr,AUC_class,AUC_clattr
+DN,AB,ProteinFold,2,s3,NCMOD,0.9194276012612176,0.8986467014798708,119.37995767593384,1.0,0.3957070094591317,1.0

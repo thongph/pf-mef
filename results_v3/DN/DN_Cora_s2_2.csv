@@ -1,0 +1,2 @@
+exp,group,dataset,seed,setting,method,AUC,AP,sec,AUC_attr,AUC_class,AUC_clattr
+DN,C,Cora,2,s2,NCMOD,0.7267859598459845,0.601446657082518,97.95927810668945,1.0,0.48898855452674894,1.0

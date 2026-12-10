@@ -1,0 +1,10 @@
+name,group,n,dims,V,K,sha256_raw,source
+COIL20-MV,E-real,1440,"[1024, 324, 160, 60]",4,20,2fd385752874f6f358024572ab3a2f0f3c2f87ba2f3affcdf931f98322a8f95a,COIL-20 processed (Columbia)
+Fashion-MV,E-real,4000,"[1024, 324, 160, 60]",4,10,d59673dbb3185970003ec5485b822b099b250da341fa1a49c7d6de58daeb9375,"OpenML Fashion-MNIST (400/class, seed 20261124)"
+KMNIST-MV,E-real,4000,"[1024, 324, 160, 60]",4,10,36d4037a8e784ba7909302938c7b17781b78f66c84cb071ce61e1653b7b93d1a,"OpenML Kuzushiji-MNIST (400/class, seed 20261124)"
+USPS-MV,E-real,4000,"[1024, 324, 160, 60]",4,10,21063fb3c1c2a2a75d0c3ad56b2cf6c74301ac3c0d191b3bb7568b7e8893ac95,"OpenML usps (400/class, seed 20261124)"
+NG5-MV,E-real,1500,"[2000, 2000, 2000]",3,5,6ded78a52f0bbe3795b43aca53e7ef35ae26edf981d67a7ef11902bb935a3ea8,"20 Newsgroups ['comp.graphics', 'rec.sport.hockey', 'sci.med', 'soc.religion.christian', 'talk.politics.guns'] (300/class, seed 20261124)"
+Yeast,E-split,1484,"[4, 4]",2,10,67c812da27db5772540b9152993b1cd696bc8b8141559904bf9fe7a689845c13,OpenML yeast (V=2)
+Ecoli,E-split,336,"[4, 3]",2,8,8ee3f80bf1ab884abbac1aacd4d651750fb44e902aa8bcd8ccbdb96c5954827b,OpenML ecoli (V=2)
+PenDigits,E-split,3000,"[4, 4, 4, 4]",4,10,5e990dd787fc385e270e2ea990674dacf106a9fbb64c693a2dfdc41239cd324c,"OpenML pendigits (V=4, 300/class)"
+Waveform,E-split,3000,"[10, 10, 10, 10]",4,3,d1937fdb4e63065c0916759155112af0c50e9e288dbf656d037b6d1a23e35510,"OpenML waveform-5000 (V=4, 1000/class)"

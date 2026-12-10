@@ -1,0 +1,2 @@
+exp,group,dataset,seed,setting,method,AUC,AP,sec,AUC_attr,AUC_class,AUC_clattr
+DN,AB,100Leaves,1,s3,NCMOD,0.9461458333333335,0.9193272513293508,54.54182982444763,1.0,0.59609375,1.0
